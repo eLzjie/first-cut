@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{name}}</title>
+<link rel="stylesheet" href="stage.css">
+<link rel="stylesheet" href="brand.css">
+<style>
+  body { background: var(--bg); color: var(--ink); font-family: var(--body); }
+  .in { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 40px; padding: 280px 90px 690px; }
+  h1, h2 { font: var(--weight) 132px/0.98 var(--display); letter-spacing: var(--tracking); }
+  h2 { font-size: 104px; }
+  p { font-size: 50px; line-height: 1.35; color: var(--muted); }
+  em { font-style: normal; color: var(--accent); }
+  .n { font: var(--weight) 260px/0.8 var(--display); letter-spacing: var(--tracking); color: var(--accent); }
+  .cta { align-self: flex-start; padding: 30px 46px; border-radius: var(--radius); background: var(--accent); color: var(--on-accent); font: var(--weight) 54px/1 var(--display); }
+</style>
+</head>
+<!-- Times are in seconds, counted from the start of the scene they're in. Open this file in a browser to play it. -->
+<body data-format="{{format}}" data-duration="9" data-cover="1.2">
+  <section class="scene" data-out="2.6"><div class="in">
+    <h1 data-split data-enter="mask">Say the <em>one thing</em> here.</h1>
+  </div></section>
+
+  <section class="scene" data-in="2.6" data-out="6"><div class="in">
+    <div class="n" data-enter="rise" data-count="3">3</div>
+    <h2 data-split data-enter="mask" data-delay="0.15">things that prove it.</h2>
+    <p data-enter="rise" data-delay="0.5">One idea per scene. Real numbers only.</p>
+  </div></section>
+
+  <section class="scene" data-in="6"><div class="in">
+    <h2 data-split data-enter="mask">Then ask for one thing.</h2>
+    <div class="cta" data-enter="pop" data-delay="0.5">Read the guide</div>
+  </div></section>
+
+  <!-- <audio src="src/bed.wav" data-gain="0.5" data-fade-out="1"></audio> -->
+  <!-- <audio src="src/whoosh.wav" data-at="2.5" data-gain="0.35"></audio> -->
+  <script src="stage.js"></script>
+</body>
+</html>

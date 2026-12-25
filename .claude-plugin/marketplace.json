@@ -1,0 +1,13 @@
+{
+  "name": "first-cut",
+  "description": "First Cut: ideas and references into finished posts and videos.",
+  "owner": { "name": "Eli Celino", "url": "https://www.elicelino.com" },
+  "plugins": [
+    {
+      "name": "first-cut",
+      "source": "./plugins/first-cut",
+      "description": "Bring an idea, a style and a reference. Get back a finished reel, ad or carousel in your brand, already checked.",
+      "category": "design"
+    }
+  ]
+}

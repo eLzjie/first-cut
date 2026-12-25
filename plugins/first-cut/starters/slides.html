@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{name}}</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { display: grid; gap: 24px; justify-content: start; background: #888; font-family: var(--body); }
+  .slide { position: relative; width: 1080px; height: 1350px; overflow: hidden; padding: 96px; display: flex; flex-direction: column; justify-content: space-between; background: var(--bg); color: var(--ink); }
+  h1, h2 { font: var(--weight) 118px/1 var(--display); letter-spacing: var(--tracking); text-wrap: balance; }
+  h2 { font-size: 84px; }
+  p { font-size: 44px; line-height: 1.4; color: var(--muted); }
+  em { font-style: normal; color: var(--accent); }
+</style>
+</head>
+<body>
+  <section class="slide"><h1>The first slide has to work <em>alone</em>.</h1><p>Swipe</p></section>
+  <section class="slide"><h2>One idea a slide.</h2><p>Say it, show it, move on.</p></section>
+  <section class="slide"><h2>End on what they can do today.</h2><p>Save this for later.</p></section>
+</body>
+</html>

@@ -1,0 +1,33 @@
+/* Eli Celino's brand, for the launch videos. Vend Sans and Geist Mono are under the SIL Open Font License. */
+@font-face { font-family: "Vend Sans"; src: url(fonts/VendSans.ttf); font-weight: 300 700; }
+@font-face { font-family: "Geist Mono"; src: url(fonts/GeistMono.ttf); font-weight: 100 900; }
+:root { --bg: #07060b; --raise: #110f18; --ink: #f2f0f8; --muted: #aba6bb; --dim: #847e96; --accent: #9d5cff; --on-accent: #07060b; --display: "Vend Sans"; --mono: "Geist Mono"; }
+body { background: var(--bg); color: var(--ink); font-family: var(--display); }
+
+/* One beam of light from above. It sways slowly, so a held shot is never dead. */
+.beam { position: absolute; inset: -4% -20% 0; transform-origin: 50% 0; animation: sway 11s ease-in-out infinite alternate;
+  background: radial-gradient(20% 66% at 50% 0%, rgb(214 200 255 / .34), transparent 72%), radial-gradient(44% 84% at 50% 0%, rgb(157 92 255 / .17), transparent 74%),
+    conic-gradient(from 180deg at 50% -8%, transparent 165deg, rgb(214 200 255 / .1) 175deg, rgb(214 200 255 / .22) 180deg, rgb(214 200 255 / .1) 185deg, transparent 195deg); }
+@keyframes sway { from { transform: rotate(-2.2deg) scaleY(1); } to { transform: rotate(2.2deg) scaleY(1.06); } }
+.grain { position: absolute; inset: 0; z-index: 90; background: url(grain.png); opacity: .05; mix-blend-mode: overlay; pointer-events: none; }
+#dust { position: absolute; inset: 0; }
+
+h1 { font: 700 176px/.95 var(--display); letter-spacing: -.035em; }
+h2 { font: 700 118px/.98 var(--display); letter-spacing: -.035em; }
+p { font: 400 50px/1.3 var(--display); color: var(--muted); }
+em { font-style: normal; color: var(--accent); }
+.mono { font-family: var(--mono); letter-spacing: 0; }
+.in { position: absolute; inset: 0; padding: 0 130px 60px; display: flex; flex-direction: column; justify-content: center; }
+.center { align-items: center; text-align: center; }
+.lockup { display: flex; align-items: center; gap: 44px; }
+.lockup b { font: 700 190px/1 var(--display); letter-spacing: -.045em; }
+.draw { stroke-dasharray: 1; animation: draw 1s cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* The signal: a line along the bottom, a light that carries the story, and a node for each step. */
+.wire { position: absolute; left: 130px; right: 130px; bottom: 132px; height: 2px; background: rgb(255 255 255 / .16); }
+.wire i { position: absolute; left: 0; top: 0; height: 2px; width: calc(var(--at, 0) * 100%); background: linear-gradient(90deg, transparent, var(--accent) 80%); }
+.wire u { position: absolute; top: -9px; left: calc(var(--at, 0) * 100% - 10px); width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle, #fff, #d9c2ff 40%, var(--accent)); box-shadow: 0 0 34px 12px rgb(157 92 255 / .6); }
+.wire span { position: absolute; top: 26px; transform: translateX(-50%); font: 500 32px/1 var(--mono); color: var(--dim); }
+.wire span.on { color: var(--ink); }
+.eg { position: absolute; right: 130px; top: 70px; font: 400 28px/1 var(--mono); color: var(--dim); }

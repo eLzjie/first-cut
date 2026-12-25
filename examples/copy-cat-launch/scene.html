@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Copy Cat, launch video</title>
+<link rel="stylesheet" href="stage.css">
+<link rel="stylesheet" href="../brand/brand.css">
+<style>
+  .split { display: grid; grid-template-columns: 780px 1fr; align-items: center; gap: 60px; padding: 0 130px 110px; position: absolute; inset: 0; }
+  .split p { margin-top: 34px; max-width: 700px; }
+
+  .paper { position: absolute; right: 150px; top: 170px; width: 540px; height: 740px; border-radius: 26px; border: 2px solid rgb(255 255 255 / .22); background: rgb(255 255 255 / .03); }
+  .paper i { position: absolute; left: 54px; top: 62px; width: 9px; height: 96px; background: var(--accent); animation: blink 1s steps(2, jump-none) infinite; }
+  @keyframes blink { from { opacity: 1; } to { opacity: 0; } }
+
+  .ads { display: grid; gap: 24px; }
+  .ad { display: grid; grid-template-columns: 140px 1fr; gap: 34px; align-items: center; padding: 24px 36px 24px 24px; border-radius: 22px; background: var(--raise); border: 1px solid rgb(255 255 255 / .12); }
+  .ad.top { border-color: rgb(157 92 255 / .75); box-shadow: 0 0 70px -18px rgb(157 92 255 / .8); }
+  .ad .pic { height: 118px; border-radius: 12px; background: linear-gradient(135deg, rgb(255 255 255 / .2), rgb(255 255 255 / .05)); }
+  .ad.top .pic { background: linear-gradient(135deg, #b98bff, #5c2fb0); }
+  .ad div.row { display: flex; justify-content: space-between; font: 500 42px/1 var(--mono); }
+  .ad .row span + span { color: var(--muted); }
+  .ad.top .row span + span { color: var(--ink); }
+  .ad .bar { margin-top: 24px; height: 18px; border-radius: 9px; background: rgb(255 255 255 / .07); overflow: hidden; }
+  .ad .bar b { display: block; height: 100%; border-radius: 9px; background: rgb(255 255 255 / .34); width: var(--w1); }
+  .ad.top .bar b { background: var(--accent); }
+
+  .pages { position: relative; height: 780px; }
+  .page { position: absolute; top: 30px; width: 326px; height: 730px; border-radius: 26px; padding: 30px 28px; background: var(--raise); border: 2px solid rgb(255 255 255 / .2); }
+  .page.us { left: 510px; border-color: rgb(157 92 255 / .7); box-shadow: 0 0 90px -26px rgb(157 92 255 / .9); }
+  .page > small { position: absolute; left: 0; right: 0; top: -46px; text-align: center; font: 400 32px/1 var(--mono); color: var(--dim); }
+  .page.us > small { color: var(--accent); }
+  .page s { display: block; text-decoration: none; height: 12px; border-radius: 9px; background: rgb(255 255 255 / .2); margin-bottom: 15px; }
+  .page .bt { position: absolute; left: 28px; right: 28px; }
+  .page s.h { height: 24px; background: rgb(255 255 255 / .42); }
+  .us s.h { background: var(--ink); }
+  .btn { display: block; height: 34px; border-radius: 6px; background: rgb(255 255 255 / .28); }
+  .us .btn { border-radius: 40px; background: var(--accent); }
+  .tag { position: absolute; left: 326px; width: 184px; height: 48px; display: grid; place-items: center; }
+  .tag::before { content: ""; position: absolute; left: 0; right: 0; top: 23px; height: 2px; background: var(--accent); }
+  .tag b { position: relative; font: 500 31px/1 var(--mono); padding: 10px 16px 13px; border-radius: 40px; background: var(--bg); border: 1.5px solid rgb(157 92 255 / .8); }
+
+  .term { border-radius: 26px; background: var(--raise); border: 1px solid rgb(255 255 255 / .14); padding: 44px 50px 48px; font: 400 41px/1.6 var(--mono); color: var(--muted); white-space: pre; }
+  .term .dots { display: flex; gap: 12px; margin-bottom: 26px; }
+  .term .dots i { width: 16px; height: 16px; border-radius: 50%; background: rgb(255 255 255 / .2); }
+  .term .ok { color: var(--accent); font-weight: 600; }
+  .term .cmd { color: var(--ink); }
+  .cta { margin-top: 56px; padding: 34px 54px 38px; border-radius: 90px; border: 2px solid rgb(157 92 255 / .65); background: rgb(157 92 255 / .12); font: 500 46px/1 var(--mono); }
+</style>
+</head>
+<body data-format="16x9" data-duration="34.2" data-cover="7.6">
+  <div class="beam" data-check="off"></div>
+  <canvas id="dust"></canvas>
+
+  <section class="scene" data-out="3"><div class="in center">
+    <h1>Your competitor</h1>
+    <h1 data-split data-in="0.35" data-enter="mask" data-dur="0.7" data-stagger="0.06">already paid to find</h1>
+    <h1 data-split data-in="0.95" data-enter="mask" data-dur="0.7" data-stagger="0.06">out <em>what works.</em></h1>
+  </div></section>
+
+  <section class="scene" data-in="3" data-out="5.4"><div class="in">
+    <h1 data-split data-enter="mask" data-delay="-0.2" data-dur="0.7" data-stagger="0.06">So why start<br>from a<br>blank page?</h1>
+  </div>
+    <div class="paper" data-enter="rise" data-delay="0.15"><i></i></div>
+  </section>
+
+  <section class="scene" data-in="5.4" data-out="9"><div class="in center">
+    <div class="lockup">
+      <svg viewBox="8 8 48 48" width="250" height="250"><g fill="none" stroke="#f2f0f8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+        <path class="draw" pathLength="1" style="animation-delay:5.4s" d="M13 41V18a5 5 0 0 1 5-5h21" opacity=".5"/>
+        <path class="draw" pathLength="1" style="animation-delay:5.55s" d="M23 22.5v23a6 6 0 0 0 6 6h17a6 6 0 0 0 6-6v-23l-7.6 5.5H30.6z"/>
+        <path class="draw" pathLength="1" style="animation-delay:6.1s;animation-duration:.3s" d="M32.4 37.4v3.2" stroke="#9d5cff" stroke-width="5"/><path class="draw" pathLength="1" style="animation-delay:6.2s;animation-duration:.3s" d="M42.6 37.4v3.2" stroke="#9d5cff" stroke-width="5"/></g></svg>
+      <b data-split data-enter="mask" data-delay="0.25">Copy Cat</b>
+    </div>
+    <p style="margin-top:44px;font-size:60px;color:var(--ink)" data-enter="rise" data-delay="0.9">Copy what works. Not the words.</p>
+  </div></section>
+
+  <section class="scene" data-in="9" data-out="14.4"><div class="split">
+    <div><h2 data-split data-enter="mask" data-delay="-0.2">Find who's winning.</h2><p data-enter="rise" data-delay="0.35">You can't see their sales. You can see the ads they keep paying for.</p></div>
+    <div class="ads">
+      <div class="ad top" data-in="0.5" data-enter="right"><div class="pic"></div><div><div class="row"><span>Clinic A</span><span><span data-count="214" data-count-dur="1.6">214</span> days</span></div><div class="bar"><b style="--w1:100%" data-enter="wipe" data-delay="0.2" data-dur="1.5"></b></div></div></div>
+      <div class="ad" data-in="0.75" data-enter="right"><div class="pic"></div><div><div class="row"><span>Clinic B</span><span><span data-count="96" data-count-dur="1.4">96</span> days</span></div><div class="bar"><b style="--w1:45%" data-enter="wipe" data-delay="0.2" data-dur="1.2"></b></div></div></div>
+      <div class="ad" data-in="1" data-enter="right"><div class="pic"></div><div><div class="row"><span>Clinic C</span><span><span data-count="41" data-count-dur="1.2">41</span> days</span></div><div class="bar"><b style="--w1:19%" data-enter="wipe" data-delay="0.2"></b></div></div></div>
+      <div class="ad" data-in="1.25" data-enter="right"><div class="pic"></div><div><div class="row"><span>Clinic D</span><span><span data-count="9" data-count-dur="1">9</span> days</span></div><div class="bar"><b style="--w1:4%" data-enter="wipe" data-delay="0.2"></b></div></div></div>
+    </div></div>
+    <div class="eg" data-enter="fade" data-delay="0.6">made-up example</div>
+  </section>
+
+  <section class="scene" data-in="14.4" data-out="24"><div class="split">
+    <div style="position:relative;height:420px">
+      <div style="position:absolute;inset:0" data-out="4.8"><h2 data-split data-enter="mask" data-delay="-0.2">Take it apart.</h2><p data-enter="rise" data-delay="0.35">Every part of the page has a job. Keep the jobs and the order.</p></div>
+      <div style="position:absolute;inset:0" data-in="4.8"><h2 data-split data-enter="mask" data-delay="-0.2">Build it as yours.</h2><p data-enter="rise" data-delay="0.35">Same structure. Your words, your pictures, your proof.</p></div>
+    </div>
+    <div class="pages">
+      <div class="page" data-enter="rise" data-delay="0.1"><small>theirs</small>
+        <div class="bt" style="top:40px"><s class="h"></s><s class="h" style="width:70%"></s><s style="width:86%"></s><span class="btn" style="width:120px"></span></div>
+        <div class="bt" style="top:226px"><s></s><s style="width:94%"></s><s style="width:58%"></s></div>
+        <div class="bt" style="top:340px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px"><s style="height:96px;border-radius:6px;margin:0"></s><s style="height:96px;border-radius:6px;margin:0"></s><s style="height:96px;border-radius:6px;margin:0"></s></div>
+        <div class="bt" style="top:474px;height:120px;border:2px solid rgb(255 255 255/.22);border-radius:6px;padding:22px"><s style="width:52%"></s><s style="width:74%"></s><s style="width:40%"></s></div>
+        <div class="bt" style="top:634px"><span class="btn" style="height:54px"></span></div>
+      </div>
+      <div class="tag" style="top:96px" data-in="0.9" data-enter="fade" data-dur="0.3"><b>hook</b></div>
+      <div class="tag" style="top:258px" data-in="1.5" data-enter="fade" data-dur="0.3"><b>problem</b></div>
+      <div class="tag" style="top:394px" data-in="2.1" data-enter="fade" data-dur="0.3"><b>proof</b></div>
+      <div class="tag" style="top:540px" data-in="2.7" data-enter="fade" data-dur="0.3"><b>offer</b></div>
+      <div class="tag" style="top:666px" data-in="3.3" data-enter="fade" data-dur="0.3"><b>ask</b></div>
+      <div class="page us" data-in="4.8" data-enter="left"><small>yours</small>
+        <div class="bt" style="top:40px" data-enter="left" data-delay="0.35"><s class="h"></s><s class="h" style="width:78%"></s><s style="width:80%"></s><span class="btn" style="width:130px"></span></div>
+        <div class="bt" style="top:226px" data-enter="left" data-delay="0.7"><s style="width:96%"></s><s></s><s style="width:44%"></s></div>
+        <div class="bt" style="top:336px;height:104px;border-radius:18px;background:rgb(157 92 255/.18);padding:24px 22px 0 96px" data-enter="left" data-delay="1.05"><i style="position:absolute;left:22px;top:24px;width:56px;height:56px;border-radius:50%;background:var(--accent)"></i><s style="background:rgb(242 240 248/.6)"></s><s style="width:66%;background:rgb(242 240 248/.4)"></s></div>
+        <div class="bt" style="top:474px;height:120px;border:2px solid rgb(157 92 255/.7);border-radius:18px;padding:22px" data-enter="left" data-delay="1.4"><s style="width:64%"></s><s style="width:48%"></s><s style="width:72%"></s></div>
+        <div class="bt" style="top:634px" data-enter="left" data-delay="1.75"><span class="btn" style="height:54px"></span></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="scene" data-in="24" data-out="28.8"><div class="split" style="grid-template-columns:600px 1fr">
+    <div><h2 data-split data-enter="mask" data-delay="-0.2">Prove it's yours.</h2><p data-enter="rise" data-delay="0.35">It checks every sentence against the source.</p></div>
+    <div class="term" data-enter="rise" data-delay="0.15"><div class="dots"><i></i><i></i><i></i></div><div class="cmd" data-in="0.4" data-enter="type" data-cps="34">$ originality --draft our-page</div><div data-in="1.5" data-enter="fade" data-dur="0.2">rewrite: "We answer every call…"
+  7 words in a row are theirs</div><div style="height:22px"></div><div class="cmd" data-in="2.3" data-enter="type" data-cps="34">$ originality --draft our-page</div><div class="ok" data-in="3.3" data-enter="fade" data-dur="0.2">63 sentences checked.
+Nothing of theirs in ours.</div></div>
+  </div>
+    <div class="eg" data-enter="fade" data-delay="0.6">made-up example</div>
+  </section>
+
+  <section class="scene" data-in="28.8"><div class="in center" style="padding-bottom:20px">
+    <svg viewBox="8 8 48 48" width="150" height="150" data-enter="pop" data-delay="-0.15"><g fill="none" stroke="#f2f0f8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 41V18a5 5 0 0 1 5-5h21" opacity=".5"/><path d="M23 22.5v23a6 6 0 0 0 6 6h17a6 6 0 0 0 6-6v-23l-7.6 5.5H30.6z"/><path d="M32.4 37.4v3.2M42.6 37.4v3.2" stroke="#9d5cff" stroke-width="5"/></g></svg>
+    <h1 style="font-size:150px;margin-top:34px" data-split data-enter="mask" data-delay="-0.2">Free and open source.</h1>
+    <div class="cta" data-in="0.6" data-enter="rise">elicelino.com/copycat</div>
+    <p style="margin-top:38px;font-size:36px" data-in="0.9" data-enter="rise">For Claude Code and Codex. Made by Eli Celino.</p>
+  </div></section>
+
+  <div class="wire" data-in="9" data-out="28.8" data-enter="fade"><i></i><u></u><span style="left:12.5%" data-at="9.7">find</span><span style="left:37.5%" data-at="15.1">take apart</span><span style="left:62.5%" data-at="19.9">build</span><span style="left:87.5%" data-at="24.7">prove</span></div>
+  <div class="grain"></div>
+
+  <audio src="src/bed.m4a" data-gain="0.55" data-fade-out="1.6"></audio>
+  <audio src="../brand/sfx/riser.wav" data-at="3.9" data-gain="0.35"></audio>
+  <audio src="../brand/sfx/hit.wav" data-at="5.4" data-gain="0.75"></audio>
+  <audio src="../brand/sfx/shimmer.wav" data-at="6.1" data-gain="0.22"></audio>
+  <audio src="../brand/sfx/whoosh.wav" data-at="2.75" data-gain="0.32"></audio>
+  <audio src="../brand/sfx/whoosh.wav" data-at="8.75" data-gain="0.32"></audio>
+  <audio src="../brand/sfx/pop.wav" data-at="9.5" data-gain="0.25"></audio><audio src="../brand/sfx/pop.wav" data-at="9.75" data-gain="0.2"></audio><audio src="../brand/sfx/pop.wav" data-at="10" data-gain="0.17"></audio><audio src="../brand/sfx/pop.wav" data-at="10.25" data-gain="0.14"></audio>
+  <audio src="../brand/sfx/whoosh.wav" data-at="14.15" data-gain="0.32"></audio>
+  <audio src="../brand/sfx/tick.wav" data-at="15.3" data-gain="0.4"></audio><audio src="../brand/sfx/tick.wav" data-at="15.9" data-gain="0.4"></audio><audio src="../brand/sfx/tick.wav" data-at="16.5" data-gain="0.4"></audio><audio src="../brand/sfx/tick.wav" data-at="17.1" data-gain="0.4"></audio><audio src="../brand/sfx/tick.wav" data-at="17.7" data-gain="0.4"></audio>
+  <audio src="../brand/sfx/hit.wav" data-at="19.2" data-gain="0.45"></audio>
+  <audio src="../brand/sfx/whoosh.wav" data-at="23.75" data-gain="0.32"></audio>
+  <audio src="../brand/sfx/type.wav" data-at="24.4" data-gain="0.35"></audio><audio src="../brand/sfx/type.wav" data-at="26.3" data-gain="0.35"></audio>
+  <audio src="../brand/sfx/shimmer.wav" data-at="27.3" data-gain="0.3"></audio>
+  <audio src="../brand/sfx/hit.wav" data-at="28.8" data-gain="0.6"></audio>
+
+  <script src="../brand/light.js"></script>
+  <script src="stage.js"></script>
+</body>
+</html>

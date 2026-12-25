@@ -1,0 +1,13 @@
+/* The brand, as the scenes read it. /first-cut:brand-kit writes this file from brand.json. */
+:root {
+  --bg: #101114;
+  --ink: #f6f5f2;
+  --muted: #a9a7a1;
+  --accent: #ffb000;
+  --on-accent: #17130a;
+  --display: "Inter", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --weight: 800;
+  --tracking: -0.035em;
+  --radius: 28px;
+}

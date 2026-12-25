@@ -1,0 +1,17 @@
+/* First Cut stage: the frame, and the few classes the runtime makes. Your scene's own look goes in the scene. */
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+html { background: #000; overflow: hidden; }
+body { position: relative; width: var(--w); height: var(--h); overflow: hidden; transform-origin: 0 0; -webkit-font-smoothing: antialiased; }
+.scene { position: absolute; inset: 0; }
+
+/* A word rises out of its own mask. The padding leaves room for p, y and g. */
+.fc-word { display: inline-block; overflow: clip; overflow-clip-margin: 0.04em; vertical-align: top; padding-bottom: 0.16em; margin-bottom: -0.16em; }
+.fc-in { display: inline-block; }
+
+/* Preview only */
+.fc-bar { position: fixed; inset: auto 0 0; height: 56px; display: flex; align-items: center; gap: 14px; padding: 0 16px; background: #131217; color: #c9c5d6; font: 13px system-ui, sans-serif; }
+.fc-bar button { width: 72px; height: 32px; border: 1px solid #4a4658; border-radius: 99px; background: none; color: #fff; font: inherit; cursor: pointer; }
+.fc-bar input { flex: 1; accent-color: #fff; }
+.fc-bar output { font-variant-numeric: tabular-nums; }
+.fc-safe { position: absolute; z-index: 9999; border: 4px dashed #35e07f; pointer-events: none; }
+.fc-safe[hidden] { display: none; }

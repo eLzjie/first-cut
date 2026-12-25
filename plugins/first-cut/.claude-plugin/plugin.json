@@ -1,0 +1,11 @@
+{
+  "name": "first-cut",
+  "displayName": "First Cut",
+  "version": "0.1.0",
+  "description": "Bring an idea, a style and a reference. Get back a finished reel, ad or carousel in your brand, already checked.",
+  "author": { "name": "Eli Celino", "url": "https://www.elicelino.com" },
+  "homepage": "https://www.elicelino.com/firstcut",
+  "repository": "https://github.com/eLzjie/first-cut",
+  "license": "MIT",
+  "keywords": ["video", "reels", "ads", "carousel", "motion-graphics", "captions", "content", "social-media"]
+}

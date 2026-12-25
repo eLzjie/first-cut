@@ -1,0 +1,12 @@
+{
+  "name": "first-cut",
+  "interface": { "displayName": "First Cut" },
+  "plugins": [
+    {
+      "name": "first-cut",
+      "source": { "source": "local", "path": "./plugins/first-cut" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Design"
+    }
+  ]
+}
