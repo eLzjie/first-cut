@@ -36,7 +36,10 @@ Read `../../references/craft.md` before the first brief of a session. With a ref
 Write `scene.html`. It's a normal web page with time marks: `../../references/scene.md` has all of them. Design it like a page worth looking at. The starter shows how the marks work, not how a post should look.
 
 - **Footage:** copy it into the post's `src/`. Never move or edit the original. Raw talking footage goes through the trim skill first.
-- **Voice:** `python ../../scripts/words.py src/voice.wav` gives word times for captions. Put cuts on the words.
+- **Voice:** their own recording first, if they'll make one. Otherwise `python ../../scripts/voice.py script.txt --out src/voice` reads one line per scene and gives the lengths. Offer two or three voices with `--try` and let them pick by ear.
+  - Cut each scene to its line plus a breath, never the other way round. Say the same words the screen shows, or fewer.
+  - Mark the takes `data-voice` and the music `data-duck`.
+  - `python ../../scripts/words.py src/voice/01.wav` gives word times. Use them for captions, to land pictures on words, and to hear what a stranger would: a word it gets wrong is a word to respell in the script.
 - **Sound:** `python ../../scripts/sound.py bed src/bed.wav --seconds 20 --drop 4` and `sfx src` make music and effects with no licence to clear. Put the drop on the reveal.
 - **AI images or clips:** only with a tool they already have, and only after they agree to the cost. `../../references/ai-footage.md` has what makes them look real.
 

@@ -50,6 +50,7 @@ A scene is a web page. Style it with ordinary CSS and tell it when things happen
 - **Video:** `data-in` puts it on screen, `data-from` is where in the clip to start, `data-speed` changes the pace. The clip's own sound isn't used; add it as `<audio>` with the same times.
 - **Captions:** `<div class="captions" data-words="src/voice.words.json" data-per="3">`. The word being said gets the class `now`, and words already said get `said`. You style them.
 - **Sound:** `<audio src data-at data-gain data-from data-length data-fade-in data-fade-out>`. The finished mix is set to -14 LUFS, about what the feeds play at, so set levels against each other. Music under a voice sits around 0.2 to 0.3.
+- **Voice:** `data-voice` on each spoken line and `data-duck` on the music, and the music drops while someone talks. The check tells you when one line runs into the next.
 
 ## Slides
 

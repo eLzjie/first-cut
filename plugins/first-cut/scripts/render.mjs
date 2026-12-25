@@ -15,7 +15,12 @@ export function mix(list, duration) {
     const ms = Math.round(a.at * 1000);
     return `${f.join(",")},volume=${a.gain},adelay=${ms}|${ms}[a${i}]`;
   });
-  return `${parts.join(";")};${list.map((_, i) => `[a${i}]`).join("")}amix=inputs=${list.length}:normalize=0:dropout_transition=0,apad,atrim=duration=${duration}[out]`;
+  const all = list.map((_, i) => `[a${i}]`), voice = all.filter((_, i) => list[i].voice), music = all.filter((_, i) => list[i].duck);
+  const join = (ins) => `${ins.join("")}amix=inputs=${ins.length}:normalize=0:dropout_transition=0`, full = `apad=whole_dur=${duration},atrim=duration=${duration}`; // padded to the length, never endless: ffmpeg can miss the end and fill the disk
+  if (!voice.length || !music.length) return `${parts.join(";")};${join(all)},${full}[out]`;
+  // Music marked data-duck drops while a voice speaks, and comes back when it stops.
+  const rest = all.filter((x) => !voice.includes(x) && !music.includes(x));
+  return [...parts, `${join(voice)},${full},asplit=2[voice][key]`, `${join(music)},${full}[music]`, "[music][key]sidechaincompress=threshold=0.02:ratio=9:attack=60:release=420[ducked]", `${join([...rest, "[voice]", "[ducked]"])},${full}[out]`].join(";");
 }
 
 export async function render(target, o = {}) {
@@ -53,7 +58,7 @@ export async function render(target, o = {}) {
     let sound = [];
     if (sounds.length) {
       const wav = join(tmp, "mix.wav");
-      await ffmpeg([...sounds.flatMap((x) => ["-i", x.file]), "-filter_complex", mix(sounds, stage.duration), "-map", "[out]", "-c:a", "pcm_f32le", wav]);
+      await ffmpeg([...sounds.flatMap((x) => ["-i", x.file]), "-filter_complex", mix(sounds, stage.duration), "-map", "[out]", "-t", String(stage.duration), "-c:a", "pcm_f32le", wav]);
       // Loudness in two passes (-14 LUFS, what the feeds play at): one pass misses by a few dB.
       const m = JSON.parse(/\{[^{}]*"input_i"[^{}]*\}/.exec(measure(["-i", wav, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json"]))?.[0] || "{}");
       const loud = Number(m.input_i) > -70 ? `loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true,` : "";

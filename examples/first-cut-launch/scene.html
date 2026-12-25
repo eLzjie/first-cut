@@ -39,13 +39,13 @@
   .lane b.v { background: var(--accent); }
   .lane svg { position: absolute; inset: 14px 0; width: 100%; height: 100px; }
   .tracks { position: relative; }
-  .play { position: absolute; left: 132px; right: 0; top: -22px; bottom: -22px; } .head { position: absolute; top: 0; bottom: 0; width: 5px; border-radius: 4px; background: #fff; box-shadow: 0 0 30px 6px rgb(157 92 255 / .8); animation: play 3.2s linear 14.5s both; }
+  .play { position: absolute; left: 132px; right: 0; top: -22px; bottom: -22px; } .head { position: absolute; top: 0; bottom: 0; width: 5px; border-radius: 4px; background: #fff; box-shadow: 0 0 30px 6px rgb(157 92 255 / .8); animation: play 3.2s linear 15s both; }
   @keyframes play { from { left: 0; } to { left: 100%; } }
 
   .ui i { position: absolute; right: 24px; width: 44px; height: 44px; border-radius: 50%; background: rgb(255 255 255 / .34); }
   .ui u { position: absolute; left: 34px; height: 15px; border-radius: 9px; background: rgb(255 255 255 / .34); }
   .zone { position: absolute; left: 20px; right: 80px; top: 92px; bottom: 200px; border: 3px dashed rgb(255 255 255 / .6); border-radius: 14px; }
-  .fix { animation: lift .7s cubic-bezier(.22, 1, .36, 1) 20.6s both; }
+  .fix { animation: lift .7s cubic-bezier(.22, 1, .36, 1) 21.1s both; }
   @keyframes lift { from { top: 604px; } to { top: 424px; } }
   .wrong { position: absolute; inset: -9px; border-radius: 60px; border: 4px solid #ff6b6b; }
   .term { padding: 40px 42px; font: 400 35px/1.6 var(--mono); color: var(--muted); white-space: pre; min-height: 470px; }
@@ -56,7 +56,7 @@
   .cta { margin-top: 56px; padding: 34px 54px 38px; border-radius: 90px; border: 2px solid rgb(157 92 255 / .65); background: rgb(157 92 255 / .12); font: 500 46px/1 var(--mono); }
 </style>
 </head>
-<body data-format="16x9" data-duration="33" data-cover="7">
+<body data-format="16x9" data-duration="34" data-cover="7">
   <div class="beam" data-check="off"></div>
   <canvas id="dust"></canvas>
 
@@ -71,7 +71,7 @@
     </div>
   </section>
 
-  <section class="scene" data-in="5" data-out="8"><div class="in center">
+  <section class="scene" data-in="5" data-out="8.5"><div class="in center">
     <div class="lockup">
       <svg viewBox="12 10 44 44" width="240" height="240"><g fill="none" stroke="#f2f0f8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
         <path class="draw" pathLength="1" style="animation-delay:5s" d="M18 14.5v35L29 43.3 33.2 23z"/>
@@ -81,7 +81,7 @@
     <p style="margin-top:44px;font-size:64px;color:var(--ink)" data-enter="rise" data-delay="0.8">Idea in. First cut out.</p>
   </div></section>
 
-  <section class="scene" data-in="8" data-out="13"><div class="split">
+  <section class="scene" data-in="8.5" data-out="13.5"><div class="split">
     <div><h2 data-split data-enter="mask" data-delay="-0.2">Say the idea.</h2><p data-enter="rise" data-delay="0.3">Add your style and a post you like. It asks for the rest.</p></div>
     <div>
       <div class="card say" data-enter="rise" data-delay="-0.1"><div data-in="0.2" data-enter="type" data-cps="44">3 mistakes clinics make with their ads.</div><div data-in="1.1" data-enter="type" data-cps="44">15 seconds, for Reels.</div></div>
@@ -98,12 +98,12 @@
     <div class="eg" data-enter="fade" data-delay="0.6">made-up example</div>
   </section>
 
-  <section class="scene" data-in="13" data-out="18"><div class="split">
+  <section class="scene" data-in="13.5" data-out="18.5"><div class="split">
     <div><h2 data-split data-enter="mask" data-delay="-0.2">It builds the post.</h2><p data-enter="rise" data-delay="0.3">Words, motion and sound, timed to each other.</p></div>
     <div class="bench">
       <div class="phone" data-enter="rise" data-delay="-0.1">
         <h3 data-in="1.6" data-split data-enter="mask" data-stagger="0.09">Your ad isn't the problem.</h3>
-        <div class="bars" data-in="2.6" data-check="off"><div style="height:100%;background:rgb(255 255 255/.3);animation-delay:15.6s"></div><div style="height:62%;background:rgb(255 255 255/.3);animation-delay:15.75s"></div><div style="height:16%;background:#9d5cff;animation-delay:15.9s"></div></div>
+        <div class="bars" data-in="2.6" data-check="off"><div style="height:100%;background:rgb(255 255 255/.3);animation-delay:16.1s"></div><div style="height:62%;background:rgb(255 255 255/.3);animation-delay:16.25s"></div><div style="height:16%;background:#9d5cff;animation-delay:16.4s"></div></div>
         <div class="buy" style="top:604px" data-in="3.9" data-enter="pop">Watch the fix</div>
       </div>
       <div class="tracks">
@@ -116,7 +116,7 @@
     <div class="eg" data-enter="fade" data-delay="0.6">made-up example</div>
   </section>
 
-  <section class="scene" data-in="18" data-out="23"><div class="split">
+  <section class="scene" data-in="18.5" data-out="23.5"><div class="split">
     <div><h2 data-split data-enter="mask" data-delay="-0.2">It checks its own frames.</h2><p data-enter="rise" data-delay="0.3">Then fixes what a viewer would miss.</p></div>
     <div class="bench">
       <div class="phone"><h3>Your ad isn't the problem.</h3>
@@ -131,41 +131,49 @@ buttons</div><div style="height:24px"></div><div class="cmd" data-in="3" data-en
     <div class="eg" data-enter="fade" data-delay="0.6">made-up example</div>
   </section>
 
-  <section class="scene" data-in="23" data-out="27"><div class="in center" style="padding-bottom:150px">
+  <section class="scene" data-in="23.5" data-out="27.5"><div class="in center" style="padding-bottom:150px">
     <h2 data-split data-enter="mask" data-delay="-0.2">It made this video too.</h2>
     <div class="card code" data-enter="rise" data-delay="0.1">&lt;section <b>data-out</b>="2.5"&gt;
   &lt;h1&gt;<i>You have the idea.</i>&lt;/h1&gt;
 &lt;/section&gt;
 &lt;section <b>data-in</b>="2.5" <b>data-out</b>="5"&gt;
   &lt;h1 <b>data-enter</b>="mask"&gt;<i>So why does the video…</i></div>
-    <p style="margin-top:40px" data-in="0.9" data-enter="rise"><span style="color:var(--ink)"><span data-count="990" data-count-dur="1.4">990</span> frames.</span> No editing app.</p>
+    <p style="margin-top:40px" data-in="0.9" data-enter="rise"><span style="color:var(--ink)"><span data-count="1020" data-count-dur="1.4">1,020</span> frames.</span> No editing app.</p>
   </div></section>
 
-  <section class="scene" data-in="27"><div class="in center" style="padding-bottom:20px">
+  <section class="scene" data-in="27.5"><div class="in center" style="padding-bottom:20px">
     <svg viewBox="12 10 44 44" width="150" height="150" data-enter="pop" data-delay="-0.15"><g fill="none" stroke="#f2f0f8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 14.5v35L29 43.3 33.2 23z"/><path d="M39.6 26.6 51.4 33.2 35.8 42z" fill="#9d5cff" stroke="#9d5cff"/></g></svg>
     <h1 style="font-size:150px;margin-top:34px" data-split data-enter="mask" data-delay="-0.2">Free and open source.</h1>
     <div class="cta" data-in="0.5" data-enter="rise">elicelino.com/firstcut</div>
     <p style="margin-top:38px;font-size:36px" data-in="0.8" data-enter="rise">For Claude Code and Codex. Made by Eli Celino.</p>
   </div></section>
 
-  <div class="wire" data-in="8" data-out="27" data-enter="fade"><i></i><u></u><span style="left:12.5%" data-at="8.7">say it</span><span style="left:37.5%" data-at="13.7">build</span><span style="left:62.5%" data-at="18.7">check</span><span style="left:87.5%" data-at="23.7">film</span></div>
+  <div class="wire" data-in="8.5" data-out="27.5" data-enter="fade"><i></i><u></u><span style="left:12.5%" data-at="9.2">say it</span><span style="left:37.5%" data-at="14.2">build</span><span style="left:62.5%" data-at="19.2">check</span><span style="left:87.5%" data-at="24.2">film</span></div>
   <div class="grain"></div>
 
-  <audio src="src/bed.m4a" data-gain="0.55" data-fade-out="1.6"></audio>
-  <audio src="../brand/sfx/pop.wav" data-at="0.5" data-gain="0.25"></audio>
-  <audio src="../brand/sfx/whoosh.wav" data-at="2.25" data-gain="0.32"></audio>
-  <audio src="../brand/sfx/riser.wav" data-at="3.5" data-gain="0.35"></audio>
-  <audio src="../brand/sfx/hit.wav" data-at="5" data-gain="0.75"></audio>
-  <audio src="../brand/sfx/shimmer.wav" data-at="5.6" data-gain="0.22"></audio>
-  <audio src="../brand/sfx/whoosh.wav" data-at="7.75" data-gain="0.32"></audio>
-  <audio src="../brand/sfx/type.wav" data-at="8.2" data-gain="0.35"></audio>
-  <audio src="../brand/sfx/pop.wav" data-at="9.7" data-gain="0.25"></audio><audio src="../brand/sfx/pop.wav" data-at="10" data-gain="0.25"></audio><audio src="../brand/sfx/tick.wav" data-at="10.6" data-gain="0.35"></audio><audio src="../brand/sfx/tick.wav" data-at="10.75" data-gain="0.3"></audio><audio src="../brand/sfx/tick.wav" data-at="10.9" data-gain="0.25"></audio>
-  <audio src="../brand/sfx/whoosh.wav" data-at="12.75" data-gain="0.32"></audio>
-  <audio src="../brand/sfx/tick.wav" data-at="13.3" data-gain="0.35"></audio><audio src="../brand/sfx/tick.wav" data-at="13.5" data-gain="0.35"></audio><audio src="../brand/sfx/tick.wav" data-at="13.7" data-gain="0.35"></audio><audio src="../brand/sfx/hit.wav" data-at="14.5" data-gain="0.35"></audio><audio src="../brand/sfx/pop.wav" data-at="16.9" data-gain="0.3"></audio>
-  <audio src="../brand/sfx/whoosh.wav" data-at="17.75" data-gain="0.32"></audio>
-  <audio src="../brand/sfx/pop.wav" data-at="19" data-gain="0.3"></audio><audio src="../brand/sfx/whoosh.wav" data-at="20.5" data-gain="0.25"></audio><audio src="../brand/sfx/shimmer.wav" data-at="21.8" data-gain="0.3"></audio>
-  <audio src="../brand/sfx/whoosh.wav" data-at="22.75" data-gain="0.32"></audio>
-  <audio src="../brand/sfx/hit.wav" data-at="27" data-gain="0.6"></audio>
+  <audio src="src/voice/01.m4a" data-at="0.35" data-voice></audio>
+  <audio src="src/voice/02.m4a" data-at="2.65" data-voice></audio>
+  <audio src="src/voice/03.m4a" data-at="5.3" data-voice></audio>
+  <audio src="src/voice/04.m4a" data-at="8.75" data-voice></audio>
+  <audio src="src/voice/05.m4a" data-at="13.75" data-voice></audio>
+  <audio src="src/voice/06.m4a" data-at="18.75" data-voice></audio>
+  <audio src="src/voice/07.m4a" data-at="23.8" data-voice></audio>
+  <audio src="src/voice/08.m4a" data-at="27.8" data-voice></audio>
+  <audio src="src/bed.m4a" data-duck data-gain="0.23" data-fade-out="1.6"></audio>
+  <audio src="../brand/sfx/pop.wav" data-at="0.5" data-gain="0.18"></audio>
+  <audio src="../brand/sfx/whoosh.wav" data-at="2.25" data-gain="0.23"></audio>
+  <audio src="../brand/sfx/riser.wav" data-at="3.5" data-gain="0.25"></audio>
+  <audio src="../brand/sfx/hit.wav" data-at="5" data-gain="0.54"></audio>
+  <audio src="../brand/sfx/shimmer.wav" data-at="5.6" data-gain="0.16"></audio>
+  <audio src="../brand/sfx/whoosh.wav" data-at="8.25" data-gain="0.23"></audio>
+  <audio src="../brand/sfx/type.wav" data-at="8.7" data-gain="0.25"></audio>
+  <audio src="../brand/sfx/pop.wav" data-at="10.2" data-gain="0.18"></audio><audio src="../brand/sfx/pop.wav" data-at="10.5" data-gain="0.18"></audio><audio src="../brand/sfx/tick.wav" data-at="11.1" data-gain="0.25"></audio><audio src="../brand/sfx/tick.wav" data-at="11.25" data-gain="0.22"></audio><audio src="../brand/sfx/tick.wav" data-at="11.4" data-gain="0.18"></audio>
+  <audio src="../brand/sfx/whoosh.wav" data-at="13.25" data-gain="0.23"></audio>
+  <audio src="../brand/sfx/tick.wav" data-at="13.8" data-gain="0.25"></audio><audio src="../brand/sfx/tick.wav" data-at="14" data-gain="0.25"></audio><audio src="../brand/sfx/tick.wav" data-at="14.2" data-gain="0.25"></audio><audio src="../brand/sfx/hit.wav" data-at="15" data-gain="0.25"></audio><audio src="../brand/sfx/pop.wav" data-at="17.4" data-gain="0.22"></audio>
+  <audio src="../brand/sfx/whoosh.wav" data-at="18.25" data-gain="0.23"></audio>
+  <audio src="../brand/sfx/pop.wav" data-at="19.5" data-gain="0.22"></audio><audio src="../brand/sfx/whoosh.wav" data-at="21" data-gain="0.18"></audio><audio src="../brand/sfx/shimmer.wav" data-at="22.3" data-gain="0.22"></audio>
+  <audio src="../brand/sfx/whoosh.wav" data-at="23.25" data-gain="0.23"></audio>
+  <audio src="../brand/sfx/hit.wav" data-at="27.5" data-gain="0.43"></audio>
 
   <script>
     // Same numbers every time, so every render is the same.

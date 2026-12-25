@@ -22,6 +22,7 @@ const python = ["python3", "python"].find((c) => spawnSync(c, ["-c", "import sys
 const lib = (names) => Boolean(python) && spawnSync(python, ["-c", `import ${names}`], { stdio: "ignore" }).status === 0;
 row(lib("numpy, PIL"), "Python with numpy and Pillow (reading reference videos, making sound)", python ? `${python} -m pip install numpy pillow` : "Python 3.10 or newer: python.org", true);
 row(lib("faster_whisper"), "faster-whisper (captions and trimming talk, runs on this computer)", `${python || "python"} -m pip install faster-whisper`, true);
+row(lib("kokoro_onnx"), "kokoro-onnx (reads a script out loud, runs on this computer)", `${python || "python"} -m pip install kokoro-onnx`, true);
 row(lib("yt_dlp"), "yt-dlp (reference videos from a link)", `${python || "python"} -m pip install yt-dlp`, true);
 for (const r of rows) console.log(`${r.ok ? "ok      " : r.optional ? "optional" : "FIX     "}  ${r.name}${r.ok ? "" : `: ${r.fix}`}`);
 const missing = rows.filter((r) => !r.ok && !r.optional).length;

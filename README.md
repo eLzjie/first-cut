@@ -6,7 +6,7 @@ A content studio inside Claude Code and Codex. Tell it the idea, the style and a
 
 Reels, ads, launch videos, carousels and stills.
 
-<a href="https://www.elicelino.com/firstcut#watch"><img src="assets/watch.jpg" width="100%" alt="Watch First Cut work, a 33 second video made with First Cut"></a>
+<a href="https://www.elicelino.com/firstcut#watch"><img src="assets/watch.jpg" width="100%" alt="Watch First Cut work, a 34 second video made with First Cut"></a>
 
 That video was made with First Cut. [Its scene is in this repo](examples/first-cut-launch/scene.html).
 
@@ -37,6 +37,7 @@ Then say `set up First Cut`. It needs Node 20, Chrome or Edge, and ffmpeg. Pytho
 |---|---|
 | "Make a 20 second reel about why our quotes take a day" | Three hooks to choose from, then the video, cover and post text |
 | "Make one like this" plus a video | A breakdown of its cuts, pace, text and sound, then the same format with your content |
+| "Give it a voice" | The script read out loud, scenes cut to the words, and the music out of its way |
 | "Cut the ums out of this and add captions" | A tight cut on word boundaries, with every join checked |
 | "What should we post next?" | Five ideas, ranked, with the evidence for each |
 | "Set up our brand" plus your website | One file with your look, voice and the facts you're allowed to claim |
@@ -80,6 +81,12 @@ After filming it listens and watches too: loudness, silence, black frames, and s
 
 `sound.py` makes music and effects in code, so there's no licence and no claim against your video. Tell it where the drums come in.
 
+## A voice, without a studio or a subscription
+
+`voice.py` reads your script with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), an open voice model that runs on your computer. Nothing is uploaded and nothing is billed. Write one line per scene, cut the scenes to the lengths it gives you, and mark the music `data-duck` so it drops while the voice speaks. Both launch videos were made this way.
+
+Your own voice is better still: record the same lines and drop the files in.
+
 ## What it won't do
 
 - Use anyone else's footage, music, words or face.
@@ -94,6 +101,6 @@ Prefer another renderer? The skills for hooks, breakdowns, trimming and honest c
 
 ## Tests
 
-`node --test "tests/*.test.mjs"` films in a real browser. Found something wrong? Open an issue with the scene that broke it.
+`node --test "tests/*.test.mjs"` films in a real browser, and `python tests/voice_test.py` checks the voice script. Found something wrong? Open an issue with the scene that broke it.
 
 MIT licence. Made by [Eli Celino](https://www.elicelino.com), who builds funnels, apps and ads for founders.

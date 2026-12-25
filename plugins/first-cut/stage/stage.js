@@ -97,7 +97,7 @@
   });
   const audio = all("audio").map((el) => {
     el.preload = "auto";
-    return { el, src: el.getAttribute("src"), at: startOf(el) + num(el, "at", 0), gain: num(el, "gain", 1), from: num(el, "from", 0), length: num(el, "length", 0), fadeIn: num(el, "fadeIn", 0), fadeOut: num(el, "fadeOut", 0) };
+    return { el, src: el.getAttribute("src"), at: startOf(el) + num(el, "at", 0), gain: num(el, "gain", 1), from: num(el, "from", 0), length: num(el, "length", 0), fadeIn: num(el, "fadeIn", 0), fadeOut: num(el, "fadeOut", 0), voice: el.dataset.voice !== undefined, duck: el.dataset.duck !== undefined };
   });
 
   // Word-by-word captions: <div class="captions" data-words="voice.words.json">, from scripts/words.py
@@ -185,9 +185,11 @@
     t += (now - last) / 1000;
     last = now;
     if (t >= duration) { t = 0; hush(); }
+    const on = (a) => t >= a.at && t < (a.length ? a.at + a.length : a.at + (a.el.duration || 0) - a.from), talking = audio.some((a) => a.voice && on(a));
     for (const a of audio) {
-      const end = a.length ? a.at + a.length : a.at + (a.el.duration || 0) - a.from;
-      if (t >= a.at && t < end && a.el.paused) { a.el.currentTime = a.from + t - a.at; a.el.volume = Math.min(1, a.gain); a.el.play().catch(() => {}); }
+      const want = Math.min(1, a.gain) * (a.duck && talking ? 0.35 : 1);
+      if (on(a) && a.el.paused) { a.el.currentTime = a.from + t - a.at; a.el.volume = want; a.el.play().catch(() => {}); }
+      else a.el.volume += (want - a.el.volume) * 0.12;
     }
     await show();
     requestAnimationFrame(tick);

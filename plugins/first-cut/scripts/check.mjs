@@ -78,6 +78,17 @@ export function judge(blocks, stage, t) {
   return out;
 }
 
+export function voices(list, duration) {
+  const s = [...list].sort((a, b) => a.at - b.at), out = [];
+  s.forEach((v, i) => {
+    const end = v.at + v.seconds, next = s[i + 1], say = (why) => out.push({ kind: "voice", t: Number(v.at.toFixed(2)), text: v.src, why });
+    if (!v.seconds) say("this file won't play");
+    else if (next && end > next.at + 0.05) say(`is still talking when ${next.src} starts, ${(end - next.at).toFixed(1)} s too long`);
+    else if (end > duration + 0.05) say(`runs ${(end - duration).toFixed(1)} s past the end of the video`);
+  });
+  return out;
+}
+
 /** Same problem on many frames is one problem, with the times it shows. */
 export function group(list) {
   const map = new Map();
@@ -115,6 +126,13 @@ export async function check(target, o = {}) {
     const sheet = await browser.newPage({ viewport: { width: (cw + 10) * (wide ? 4 : 8) + 10, height: 600 } });
     await sheet.setContent(`<body style="margin:10px;background:#17161c;display:flex;flex-wrap:wrap;gap:10px;font:14px monospace">${cells.map((c) => `<div style="position:relative;width:${cw}px;outline:${c.bad ? "3px solid #ff5a5a" : "none"}"><img src="${c.shot}" style="width:100%;display:block"><i style="position:absolute;left:${x0 * k}px;top:${y0 * k}px;width:${(x1 - x0) * k}px;height:${(y1 - y0) * k}px;border:1px dashed #35e07f"></i><b style="position:absolute;left:0;top:0;background:#000;color:#fff;padding:1px 5px">${c.t}s</b></div>`).join("")}</body>`);
     await sheet.screenshot({ path: join(s.out, "check.png"), fullPage: true });
+
+    // Voice lines that talk over each other, or get cut off by the end of the video.
+    const said = await page.evaluate(() => Promise.all([...document.querySelectorAll("audio[data-voice]")].map(async (el) => {
+      if (el.readyState < 1) await new Promise((r) => { el.onloadedmetadata = el.onerror = r; setTimeout(r, 3000); el.load(); });
+      return { src: el.getAttribute("src"), at: window.stage.audio.find((a) => a.src === el.getAttribute("src"))?.at ?? 0, seconds: el.duration || 0 };
+    })));
+    found.push(...voices(said, stage.duration));
 
     const problems = group(found).map((p) => `${p.kind}: ${p.text ? `"${p.text}" ` : ""}${p.why} (${p.from === p.to ? `${p.from} s` : `${p.from} to ${p.to} s`})`);
     problems.unshift(...[...new Set(errors)].map((e) => `page error: ${e}`));
